@@ -1,0 +1,9 @@
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: 'Your-Service-Connection'
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      terraform init
+      terraform plan -out=tfplan
+      terraform apply -auto-approve tfplan
